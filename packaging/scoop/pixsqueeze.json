@@ -1,0 +1,10 @@
+{
+ "version":"0.2.0",
+ "description":"Batch-compress images fast — never overwrites originals",
+ "homepage":"https://github.com/Aarush1137/pixsqueeze",
+ "license":"MIT",
+ "url":"https://github.com/Aarush1137/pixsqueeze/releases/download/v0.2.0/pixsqueeze-x86_64-pc-windows-msvc.zip",
+ "bin":"pixsqueeze.exe",
+ "checkver":"github",
+ "autoupdate":{"url":"https://github.com/Aarush1137/pixsqueeze/releases/download/v$version/pixsqueeze-x86_64-pc-windows-msvc.zip"}
+}

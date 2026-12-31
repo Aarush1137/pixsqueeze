@@ -1,6 +1,6 @@
 [package]
 name = "pixsqueeze"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Batch resize and re-encode JPEG, PNG and WebP images — CLI and TUI"
 license = "MIT"
@@ -37,3 +37,12 @@ opt-level = 3
 lto = "thin"
 codegen-units = 1
 strip = true
+
+[package.metadata.deb]
+maintainer = "Aarush Jain"
+copyright = "2026, Aarush Jain"
+license-file = ["LICENSE", "0"]
+extended-description = "Batch-compress images fast — never overwrites originals"
+section = "utils"
+priority = "optional"
+assets = [["target/release/pixsqueeze", "usr/bin/", "755"], ["README.md", "usr/share/doc/pixsqueeze/", "644"]]

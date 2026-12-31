@@ -197,3 +197,12 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 MIT © 2026 Aarush Jain — see [LICENSE](LICENSE). Use it, fork it, ship it;
 just keep the copyright notice.
+
+## Quick install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Aarush1137/pixsqueeze/main/install.sh | sh   # Linux/macOS
+cargo install --git https://github.com/Aarush1137/pixsqueeze --locked                  # any OS
+```
+
+Windows, Homebrew/Scoop/AUR/Nix and checksum verification: [docs/INSTALL.md](docs/INSTALL.md) · [FAQ](docs/FAQ.md)
