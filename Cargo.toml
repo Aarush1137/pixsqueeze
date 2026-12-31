@@ -1,0 +1,39 @@
+[package]
+name = "pixsqueeze"
+version = "0.1.0"
+edition = "2021"
+description = "Batch resize and re-encode JPEG, PNG and WebP images — CLI and TUI"
+license = "MIT"
+repository = "https://github.com/Aarush1137/pixsqueeze"
+homepage = "https://github.com/Aarush1137/pixsqueeze"
+readme = "README.md"
+authors = ["Aarush Jain"]
+
+[lib]
+name = "pixsqueeze"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pixsqueeze"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+rayon = "1.10"
+ratatui = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "2"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

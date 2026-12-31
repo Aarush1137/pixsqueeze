@@ -1,0 +1,4 @@
+/target
+pixsqueeze-out/
+*.orig
+.DS_Store
