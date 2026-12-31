@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use image::{DynamicImage, ImageBuffer, Rgb};
-use pixsqueeze::{compress_batch, CompressOptions, FileStatus, OutputFormat};
+use pixsqueeze::{compress_batch, compress_paths, CompressOptions, FileStatus, OutputFormat};
 
 /// Deterministic pseudo-random generator (LCG) so images are noisy enough
 /// that re-encoding at lower quality / smaller size really saves bytes,
@@ -225,5 +225,36 @@ fn cli_json_mode_and_help() {
     assert!(help.status.success());
     let help = String::from_utf8(help.stdout).unwrap();
     assert!(help.contains("--tui"), "help: {help}");
+    assert!(help.contains("--gui"), "help: {help}");
     assert!(help.contains("--skip-if-smaller"), "help: {help}");
+}
+
+#[test]
+fn compress_paths_mixes_files_and_folders_and_dedupes() {
+    // The GUI queue: one folder + one loose file + the same file again
+    // (already inside the folder) must process each image exactly once.
+    let dir = tempfile::tempdir().unwrap();
+    let photos = dir.path().join("photos");
+    std::fs::create_dir_all(&photos).unwrap();
+    make_image(&photos.join("a.jpg"), 800, 600, 21);
+    make_image(&photos.join("b.png"), 800, 600, 22);
+    let loose = dir.path().join("loose.jpg");
+    make_image(&loose, 800, 600, 23);
+    let original = std::fs::read(&loose).unwrap();
+
+    let output = dir.path().join("out");
+    let report = compress_paths(
+        &[photos.clone(), loose.clone(), photos.join("a.jpg")],
+        &output,
+        &opts(),
+    )
+    .unwrap();
+    assert_eq!(report.files.len(), 3, "duplicate a.jpg processed once");
+    assert_eq!(report.compressed_count, 3);
+    for name in ["a.jpg", "b.png", "loose.jpg"] {
+        assert!(output.join(name).exists(), "{name} written");
+    }
+    assert_eq!(std::fs::read(&loose).unwrap(), original, "original untouched");
+
+    assert!(compress_paths(&[], &output, &opts()).is_err());
 }

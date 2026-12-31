@@ -7,7 +7,7 @@
   in {
     packages = forAll (system: let pkgs = nixpkgs.legacyPackages.${system}; in {
       default = pkgs.rustPlatform.buildRustPackage {
-        pname = "pixsqueeze"; version = "0.2.0"; src = self;
+        pname = "pixsqueeze"; version = "0.3.0"; src = self;
         cargoLock.lockFile = ./Cargo.lock;
         meta = with pkgs.lib; { description = "Batch-compress images fast — never overwrites originals"; license = licenses.mit; mainProgram = "pixsqueeze"; };
       };

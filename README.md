@@ -4,16 +4,17 @@
 
 [![Rust](https://img.shields.io/badge/Rust-2021-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)](#development)
+[![Tests](https://img.shields.io/badge/tests-26%20passing-brightgreen)](#development)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)](#installation)
 
-![pixsqueeze demo](assets/demo.svg)
+![pixsqueeze animated demo](assets/demo-animated.svg)
 
 ## Why pixsqueeze?
 
 Mainstream tools for this job are slow, memory-hungry, or unsafe. pixsqueeze is a
-small, fast Rust binary with a CLI for scripting and a terminal UI for humans —
-no runtime, no daemon, no account, works offline.
+small, fast Rust binary with a desktop GUI for humans, a CLI for scripting
+and a terminal UI for the terminal — no runtime, no daemon, no account,
+works offline.
 
 ## Architecture
 
@@ -27,8 +28,8 @@ Measured locally on the release build (indicative, not a lab benchmark):
 |---|---|---|
 | 5.9 MiB photo batch | parallel (rayon) | 1.5 MiB out — 75.1% saved, originals untouched |
 
-Batch resize and re-encode **JPEG, PNG and WebP** images — from the command
-line or an interactive terminal UI. Processing is parallel (rayon),
+Batch resize and re-encode **JPEG, PNG and WebP** images — from a desktop
+GUI, the command line, or an interactive terminal UI. Processing is parallel (rayon),
 originals are **never overwritten**, and every run reports per-file and
 total savings.
 
@@ -81,7 +82,8 @@ Total: 3.2 MiB → 612.4 KiB · ███████████████░
 | `-r, --recursive` | Recurse into sub-directories, preserving structure in the output |
 | `--json` | Print the full report as JSON |
 | `--jobs <n>` | Parallel worker threads (default: one per CPU core) |
-| `--tui <dir>` | Open the interactive UI (see below) |
+| `--tui <dir>` | Open the interactive terminal UI (see below) |
+| `--gui [input]` | Open the desktop GUI; optional input seeds the queue (see below) |
 
 Exit code is non-zero if any file errored (skips are not errors). A corrupt
 file is reported per-file and does not stop the rest of the batch.
@@ -103,6 +105,31 @@ file is reported per-file and does not stop the rest of the batch.
   (fast / default / best).
 - **WebP**: the `image` crate's WebP encoder is lossless, so `--quality`
   has no effect on WebP output (resizing still shrinks files a lot).
+
+## GUI usage
+
+```sh
+pixsqueeze --gui                  # empty queue — add files/folders in the window
+pixsqueeze --gui photos/          # queue seeded with a folder
+pixsqueeze --gui photos/ -o photos-small/ --quality 75 --max-width 1280
+```
+
+![pixsqueeze GUI](assets/gui.svg)
+
+*Screenshot mock of the GUI window.*
+
+Modelled on TinyPNG / ImageOptim / Caesium: **Add files…** / **Add folder…**
+(native picker via `rfd`, or drag & drop images/folders onto the window),
+then set **quality** (slider), **max-width** (limit toggle, slider and
+presets), **format** (same / JPEG / PNG / WebP), skip-if-not-smaller and
+include-subfolders, choose the **output folder**, and hit **Compress**.
+The batch runs on a background thread with a live progress gauge; results
+land in a per-file savings table (before / after / saved / % / bar /
+status) under a total-savings gauge. Originals are never overwritten —
+output defaults to `<folder>/pixsqueeze-out` and name collisions get
+`-1`, `-2`, … suffixes. CLI flags seed the GUI's initial settings, and
+the CLI/TUI are unchanged.
+
 
 ## TUI usage
 
@@ -133,6 +160,9 @@ CLI flags (`--quality`, `--max-width`, `--format`, `--skip-if-smaller`,
 src/
   lib.rs    Core library (UI-free): discovery, options, parallel batch,
             per-file + total report types, encoding, savings math
+  gui.rs    eframe/egui + rfd front-end: queue/settings state
+            (unit-tested headless, no window), background batch thread
+            with progress events, savings table + total gauge
   tui.rs    ratatui/crossterm front-end: App state + key handling
             (unit-tested without a terminal), rendering
   main.rs   clap CLI: argument parsing, text/JSON report printing,
@@ -157,8 +187,9 @@ Key design points:
   become `status: "error"` entries in the report instead of aborting the
   batch.
 
-Dependencies: `image` (JPEG/PNG/WebP codecs), `rayon`, `clap`, `ratatui` +
-`crossterm`, `serde`/`serde_json`, `walkdir`, `anyhow`.
+Dependencies: `image` (JPEG/PNG/WebP codecs), `rayon`, `clap`, `eframe`/`egui`
++ `rfd` (GUI + native file dialogs), `ratatui` + `crossterm` (TUI),
+`serde`/`serde_json`, `walkdir`, `anyhow`.
 
 ## Tests
 
@@ -167,7 +198,8 @@ cargo test
 ```
 
 Unit tests cover savings math, resize geometry, option validation, unique
-output naming and TUI key handling. Integration tests generate JPEG/PNG/WebP
+output naming, TUI key handling, and GUI queue/settings/background-batch
+state (headless — no window is opened). Integration tests generate JPEG/PNG/WebP
 images in code and verify compression, resizing, format conversion,
 skip-if-smaller, recursion, never-overwrite behaviour, corrupt-file
 handling, and the CLI's `--json` mode.
@@ -179,7 +211,7 @@ MIT — see [LICENSE](LICENSE).
 ## Development
 
 ```sh
-cargo test            # 20 tests
+cargo test            # 26 tests
 cargo build --release
 cargo clippy --all-targets   # if clippy is installed
 ```

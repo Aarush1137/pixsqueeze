@@ -2,7 +2,8 @@
 //!
 //! ```text
 //! pixsqueeze <input-dir-or-file> [options]   # batch compress
-//! pixsqueeze --tui <dir>                     # interactive UI
+//! pixsqueeze --tui <dir>                     # interactive terminal UI
+//! pixsqueeze --gui [input]                   # desktop GUI (egui)
 //! ```
 
 use std::path::PathBuf;
@@ -11,7 +12,7 @@ use std::process::ExitCode;
 use anyhow::Result;
 use clap::Parser;
 use pixsqueeze::{
-    compress_batch, format_bytes, savings_bar, tui, BatchReport, CompressOptions, FileStatus,
+    compress_batch, format_bytes, gui, savings_bar, tui, BatchReport, CompressOptions, FileStatus,
     OutputFormat,
 };
 
@@ -64,8 +65,14 @@ struct Cli {
     jobs: Option<usize>,
 
     /// Open the interactive TUI browsing this directory.
-    #[arg(long, value_name = "DIR")]
+    #[arg(long, value_name = "DIR", conflicts_with = "gui")]
     tui: Option<PathBuf>,
+
+    /// Open the desktop GUI (egui). The optional positional input seeds
+    /// the queue; -o/--quality/--max-width/--format/--skip-if-smaller/
+    /// --recursive seed its settings.
+    #[arg(long)]
+    gui: bool,
 }
 
 fn main() -> ExitCode {
@@ -100,6 +107,11 @@ fn run() -> Result<ExitCode> {
     };
     options.validate()?;
 
+    if cli.gui {
+        gui::run(cli.input, cli.output, options)?;
+        return Ok(ExitCode::SUCCESS);
+    }
+
     if let Some(dir) = cli.tui {
         let output = cli.output.unwrap_or_else(|| dir.join("pixsqueeze-out"));
         tui::run(dir, output, options)?;
@@ -107,7 +119,7 @@ fn run() -> Result<ExitCode> {
     }
 
     let Some(input) = cli.input else {
-        eprintln!("error: give an input file/directory, or use --tui <dir> (see --help)");
+        eprintln!("error: give an input file/directory, or use --tui <dir> / --gui (see --help)");
         return Ok(ExitCode::FAILURE);
     };
     let output = cli.output.unwrap_or_else(|| PathBuf::from("pixsqueeze-out"));

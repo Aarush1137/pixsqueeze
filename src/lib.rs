@@ -1,9 +1,9 @@
 //! pixsqueeze — batch resize and re-encode JPEG, PNG and WebP images.
 //!
-//! The library is deliberately UI-free: [`compress_batch`] discovers images,
-//! processes them in parallel with rayon, never overwrites an original (or
-//! any existing file), and returns a [`BatchReport`] that the CLI prints as
-//! text or JSON and the TUI renders with savings bars.
+//! The library core is UI-free: [`compress_batch`] / [`compress_paths`]
+//! discover images, process them in parallel with rayon, never overwrite an
+//! original (or any existing file), and return a [`BatchReport`] that the
+//! CLI prints as text or JSON and the TUI/GUI render with savings bars.
 //!
 //! ```no_run
 //! use std::path::Path;
@@ -17,6 +17,7 @@
 //! println!("saved {} bytes", report.total_saved_bytes);
 //! ```
 
+pub mod gui;
 pub mod tui;
 
 use std::collections::HashSet;
@@ -522,12 +523,70 @@ pub fn compress_batch(
     output_dir: &Path,
     options: &CompressOptions,
 ) -> Result<BatchReport> {
+    compress_paths(&[input.to_path_buf()], output_dir, options)
+}
+
+/// Compress images from several inputs (files and/or directories) into
+/// `output_dir`, in parallel. This is what the GUI queue uses: each
+/// directory input keeps its structure below itself when recursive, each
+/// file input lands by name, duplicates are processed once, and name
+/// collisions get a `-1`, `-2`, … suffix. Originals — and any pre-existing
+/// files — are never overwritten.
+pub fn compress_paths(
+    inputs: &[PathBuf],
+    output_dir: &Path,
+    options: &CompressOptions,
+) -> Result<BatchReport> {
+    compress_paths_with_progress(inputs, output_dir, options, |_, _| {})
+}
+
+/// [`compress_paths`] with a progress callback invoked (from worker
+/// threads, so it must be `Sync`) after each file finishes, as
+/// `(done, total)`. The GUI uses it to drive its progress gauge while the
+/// batch runs on a background thread.
+pub fn compress_paths_with_progress<F>(
+    inputs: &[PathBuf],
+    output_dir: &Path,
+    options: &CompressOptions,
+    progress: F,
+) -> Result<BatchReport>
+where
+    F: Fn(usize, usize) + Sync,
+{
     options.validate()?;
-    let inputs = discover_images(input, options.recursive)?;
     if inputs.is_empty() {
+        bail!("no input files or directories given");
+    }
+
+    // Discover per input, remembering each file's path relative to its
+    // input so directory structure survives. The same file reached twice
+    // (picked directly and via its folder) is only processed once.
+    let mut seen: HashSet<PathBuf> = HashSet::new();
+    let mut discovered: Vec<(PathBuf, PathBuf)> = Vec::new(); // (input, relative)
+    for input in inputs {
+        for path in discover_images(input, options.recursive)? {
+            let key = std::fs::canonicalize(&path).unwrap_or_else(|_| path.clone());
+            if !seen.insert(key) {
+                continue;
+            }
+            let relative: PathBuf = if input.is_dir() {
+                path.strip_prefix(input)
+                    .map(Path::to_path_buf)
+                    .unwrap_or_else(|_| path.clone())
+            } else {
+                path.file_name().map(PathBuf::from).unwrap_or_else(|| path.clone())
+            };
+            discovered.push((path, relative));
+        }
+    }
+    if discovered.is_empty() {
         bail!(
             "no JPEG, PNG or WebP images found in {}",
-            input.display()
+            inputs
+                .iter()
+                .map(|p| p.display().to_string())
+                .collect::<Vec<_>>()
+                .join(", ")
         );
     }
     std::fs::create_dir_all(output_dir)
@@ -536,16 +595,9 @@ pub fn compress_batch(
     // Assign output paths up-front (single-threaded) so parallel workers
     // can never race for the same name.
     let mut assigned = HashSet::new();
-    let jobs: Vec<(PathBuf, PathBuf)> = inputs
+    let jobs: Vec<(PathBuf, PathBuf)> = discovered
         .iter()
-        .map(|path| {
-            // Directory input: preserve structure below it. Single file:
-            // just its name (joining an absolute path would escape output_dir).
-            let relative: &Path = if input.is_dir() {
-                path.strip_prefix(input).unwrap_or(path)
-            } else {
-                path.file_name().map(Path::new).unwrap_or(path)
-            };
+        .map(|(path, relative)| {
             let mut desired = output_dir.join(relative);
             if options.format != OutputFormat::Same {
                 desired.set_extension(options.format.extension());
@@ -555,9 +607,16 @@ pub fn compress_batch(
         })
         .collect();
 
+    let total = jobs.len();
+    let done = std::sync::atomic::AtomicUsize::new(0);
     let mut files: Vec<FileReport> = jobs
         .par_iter()
-        .map(|(input, output)| compress_one(input, output, options))
+        .map(|(input, output)| {
+            let report = compress_one(input, output, options);
+            let finished = done.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1;
+            progress(finished, total);
+            report
+        })
         .collect();
     files.sort_by(|a, b| a.input.cmp(&b.input));
     Ok(BatchReport::from_files(files))

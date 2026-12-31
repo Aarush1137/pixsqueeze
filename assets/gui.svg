@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="760" viewBox="0 0 1020 760" role="img" aria-label="pixsqueeze GUI screenshot mock">
+<rect width="1020" height="760" rx="14" fill="#1b1b1f"/>
+<rect width="1020" height="44" rx="14" fill="#141417"/><rect y="30" width="1020" height="14" fill="#141417"/>
+<circle cx="28" cy="22" r="7" fill="#f85149"/>
+<circle cx="52" cy="22" r="7" fill="#d29922"/>
+<circle cx="76" cy="22" r="7" fill="#3fb950"/>
+<text x="510" y="28" text-anchor="middle" fill="#a7a7b3" font-family="system-ui,sans-serif" font-size="14">pixsqueeze</text>
+<text x="28" y="92" fill="#2eb872" font-family="system-ui,sans-serif" font-size="30" font-weight="700" text-anchor="start">pixsqueeze</text>
+<text x="215" y="92" fill="#a7a7b3" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">Batch-compress JPEG, PNG and WebP — originals are never overwritten.</text>
+<line x1="28" y1="112" x2="992" y2="112" stroke="#3a3a42"/>
+<rect x="28" y="128" width="110" height="34" rx="7" fill="#26262c" stroke="#3a3a42"/>
+<text x="83.0" y="150.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Add files…</text>
+<rect x="148" y="128" width="118" height="34" rx="7" fill="#26262c" stroke="#3a3a42"/>
+<text x="207.0" y="150.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Add folder…</text>
+<rect x="276" y="128" width="112" height="34" rx="7" fill="#26262c" stroke="#3a3a42"/>
+<text x="332.0" y="150.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Clear queue</text>
+<text x="992" y="150" fill="#a7a7b3" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="end">4 image(s) · 7.6 MiB</text>
+<rect x="28" y="178" width="964" height="218" rx="10" fill="#26262c" stroke="#3a3a42"/>
+<text x="48" y="214" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">Quality</text>
+<rect x="190" y="204" width="300" height="7" rx="3.5" fill="#3d3d47"/>
+<rect x="190" y="204" width="246" height="7" rx="3.5" fill="#2eb872"/>
+<circle cx="436" cy="208" r="10" fill="#f2f2f5" stroke="#3a3a42"/>
+<text x="508" y="213" fill="#a7a7b3" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">82  quality</text>
+<text x="640" y="214" fill="#a7a7b3" font-family="system-ui,sans-serif" font-size="13" font-weight="normal" text-anchor="start">JPEG quality / PNG effort per file; WebP stays lossless.</text>
+<text x="48" y="256" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">Max width</text>
+<rect x="190" y="242" width="17" height="17" rx="4" fill="#2eb872" stroke="#3a3a42"/>
+<path d="M193 250 l4 4 l7 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<text x="215" y="256" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">Limit</text>
+<rect x="285" y="246" width="220" height="7" rx="3.5" fill="#3d3d47"/>
+<rect x="285" y="246" width="114" height="7" rx="3.5" fill="#2eb872"/>
+<circle cx="399" cy="250" r="10" fill="#f2f2f5" stroke="#3a3a42"/>
+<text x="523" y="255" fill="#a7a7b3" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">1920 px</text>
+<rect x="660" y="234" width="64" height="32" rx="7" fill="#1b1b1f" stroke="#3a3a42"/>
+<text x="692.0" y="255.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">800</text>
+<rect x="732" y="234" width="64" height="32" rx="7" fill="#1b1b1f" stroke="#3a3a42"/>
+<text x="764.0" y="255.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">1280</text>
+<rect x="804" y="234" width="64" height="32" rx="7" fill="#2eb872" stroke="#3a3a42"/>
+<text x="836.0" y="255.0" fill="#fff" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">1920</text>
+<rect x="876" y="234" width="64" height="32" rx="7" fill="#1b1b1f" stroke="#3a3a42"/>
+<text x="908.0" y="255.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">2560</text>
+<text x="48" y="298" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">Format</text>
+<rect x="190" y="276" width="128" height="32" rx="7" fill="#2eb872" stroke="#3a3a42"/>
+<text x="254.0" y="297.0" fill="#fff" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Same as input</text>
+<rect x="330" y="276" width="76" height="32" rx="7" fill="#1b1b1f" stroke="#3a3a42"/>
+<text x="368.0" y="297.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">JPEG</text>
+<rect x="418" y="276" width="76" height="32" rx="7" fill="#1b1b1f" stroke="#3a3a42"/>
+<text x="456.0" y="297.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">PNG</text>
+<rect x="506" y="276" width="76" height="32" rx="7" fill="#1b1b1f" stroke="#3a3a42"/>
+<text x="544.0" y="297.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">WebP</text>
+<text x="48" y="340" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">Options</text>
+<rect x="190" y="326" width="17" height="17" rx="4" fill="#2eb872" stroke="#3a3a42"/>
+<path d="M193 334 l4 4 l7 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<text x="215" y="340" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">Skip if not smaller</text>
+<rect x="400" y="326" width="17" height="17" rx="4" fill="#2eb872" stroke="#3a3a42"/>
+<path d="M403 334 l4 4 l7 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<text x="425" y="340" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">Include subfolders</text>
+<text x="48" y="380" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">Output folder</text>
+<text x="190" y="380" fill="#e8e8ec" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" font-weight="normal" text-anchor="start">photos/pixsqueeze-out</text>
+<rect x="470" y="356" width="96" height="34" rx="7" fill="#1b1b1f" stroke="#3a3a42"/>
+<text x="518.0" y="378.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Choose…</text>
+<rect x="576" y="356" width="74" height="34" rx="7" fill="#1b1b1f" stroke="#3a3a42"/>
+<text x="613.0" y="378.0" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Open</text>
+<rect x="28" y="414" width="220" height="44" rx="7" fill="#2eb872" stroke="#3a3a42"/>
+<text x="138.0" y="441.0" fill="#fff" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">Compress</text>
+<rect x="268" y="414" width="724" height="44" rx="8" fill="#33333c"/>
+<rect x="268" y="414" width="536" height="44" rx="8" fill="#2eb872"/>
+<text x="630" y="442" fill="#fff" font-family="system-ui,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Total 7.6 MiB → 1.9 MiB · saved 5.7 MiB (74.1%)</text>
+<text x="28" y="486" fill="#a7a7b3" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">Done: 3 compressed, 1 skipped, 0 error(s) — saved 5.7 MiB (74.1%) → photos/pixsqueeze-out</text>
+<line x1="28" y1="502" x2="992" y2="502" stroke="#3a3a42"/>
+<text x="28" y="530" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="start">File</text>
+<text x="250" y="530" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="start">Before</text>
+<text x="370" y="530" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="start">After</text>
+<text x="490" y="530" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="start">Saved</text>
+<text x="610" y="530" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="start">Savings</text>
+<text x="720" y="530" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="870" y="530" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="start">Status</text>
+<rect x="20" y="540" width="980" height="36" rx="6" fill="#222228"/>
+<text x="28" y="562" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">a.jpg</text>
+<text x="250" y="562" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">3.2 MiB</text>
+<text x="370" y="562" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">612.4 KiB</text>
+<text x="490" y="562" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">2.6 MiB</text>
+<text x="610" y="562" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">81.3%</text>
+<rect x="720" y="550" width="130" height="12" rx="6" fill="#3d3d47"/>
+<rect x="720" y="550" width="106" height="12" rx="6" fill="#2eb872"/>
+<text x="870" y="562" fill="#2eb872" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">compressed</text>
+<text x="28" y="602" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">b.png</text>
+<text x="250" y="602" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">1.1 MiB</text>
+<text x="370" y="602" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">388.0 KiB</text>
+<text x="490" y="602" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">738.0 KiB</text>
+<text x="610" y="602" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">65.5%</text>
+<rect x="720" y="590" width="130" height="12" rx="6" fill="#3d3d47"/>
+<rect x="720" y="590" width="85" height="12" rx="6" fill="#2eb872"/>
+<text x="870" y="602" fill="#2eb872" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">compressed</text>
+<rect x="20" y="620" width="980" height="36" rx="6" fill="#222228"/>
+<text x="28" y="642" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">c.webp</text>
+<text x="250" y="642" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">940.0 KiB</text>
+<text x="370" y="642" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">301.2 KiB</text>
+<text x="490" y="642" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">638.8 KiB</text>
+<text x="610" y="642" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">68.0%</text>
+<rect x="720" y="630" width="130" height="12" rx="6" fill="#3d3d47"/>
+<rect x="720" y="630" width="88" height="12" rx="6" fill="#2eb872"/>
+<text x="870" y="642" fill="#2eb872" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">compressed</text>
+<text x="28" y="682" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">d.jpg</text>
+<text x="250" y="682" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">2.4 MiB</text>
+<text x="370" y="682" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">—</text>
+<text x="490" y="682" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">—</text>
+<text x="610" y="682" fill="#e8e8ec" font-family="system-ui,sans-serif" font-size="15" font-weight="normal" text-anchor="start">-4.2%</text>
+<rect x="720" y="670" width="130" height="12" rx="6" fill="#3d3d47"/>
+<text x="870" y="682" fill="#e3c341" font-family="system-ui,sans-serif" font-size="14" font-weight="normal" text-anchor="start">skipped — not smaller</text>
+<line x1="28" y1="722" x2="992" y2="722" stroke="#3a3a42"/>
+<text x="28" y="744" fill="#a7a7b3" font-family="system-ui,sans-serif" font-size="12.5" font-weight="normal" text-anchor="start">Originals are never overwritten — collisions get -1, -2, … suffixes.  CLI: pixsqueeze &lt;dir> · TUI: pixsqueeze --tui &lt;dir></text>
+</svg>

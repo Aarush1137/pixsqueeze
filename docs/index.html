@@ -4,16 +4,20 @@
 <body><div class="wrap"><nav><strong>pixsqueeze</strong><span><a href="https://github.com/Aarush1137/pixsqueeze">GitHub</a> · <a href="https://aarush1137.github.io/portfolio/">Portfolio</a> · MIT</span></nav>
 <h1>pixsqueeze</h1><p class="tag">Batch-compress images in parallel — originals are never overwritten.</p>
 <p><a class="btn" href="https://github.com/Aarush1137/pixsqueeze">Get it on GitHub</a><a class="btn btn2" href="#install">Install</a></p>
-<img src="assets/demo.svg" alt="pixsqueeze terminal demo">
-<h2>Why pixsqueeze?</h2><p class="mut">Mainstream tools for this job are slow, memory-hungry, or unsafe. pixsqueeze is a small, fast Rust binary with a CLI for scripting and a terminal UI for humans — no runtime, no daemon, no account, works offline on Linux, macOS and Windows.</p>
-<div class="grid"><div class="card">JPEG, PNG and WebP batch resize / re-encode</div><div class="card">Parallel processing with rayon</div><div class="card">Quality, max-width, format conversion, recursive</div><div class="card">Per-file + total savings report, JSON, TUI</div></div>
+<img src="assets/demo-animated.svg" alt="Animated pixsqueeze demo: add images, set quality, compress, see savings">
+<h2>Why pixsqueeze?</h2><p class="mut">Mainstream tools for this job are slow, memory-hungry, or unsafe. pixsqueeze is a small, fast Rust binary with a desktop GUI for humans, a CLI for scripting and a terminal UI for the terminal — no runtime, no daemon, no account, works offline on Linux, macOS and Windows.</p>
+<div class="grid"><div class="card">JPEG, PNG and WebP batch resize / re-encode</div><div class="card">Parallel processing with rayon</div><div class="card">Quality, max-width, format conversion, recursive</div><div class="card">Desktop GUI (egui): pickers, drag &amp; drop, quality slider, savings table</div><div class="card">Per-file + total savings report, JSON, CLI + TUI</div></div>
 <h2>Benchmark</h2><div class="card"><strong>5.9 MiB → 1.5 MiB · 75.1% saved, originals untouched</strong><p class="mut">Measured locally on the release build; indicative, not a lab benchmark.</p></div>
 <img src="assets/architecture.svg" alt="pixsqueeze architecture diagram">
 <h2 id="install">Install</h2><pre><code>git clone https://github.com/Aarush1137/pixsqueeze.git
 cd pixsqueeze
 cargo build --release
 ./target/release/pixsqueeze --help</code></pre>
-<h2>Usage</h2><pre><code>pixsqueeze photos/ -r --format webp --skip-if-smaller
-pixsqueeze photos/ --max-width 1920 --quality 75</code></pre>
+<h2>GUI</h2><p class="mut">Modelled on TinyPNG / ImageOptim / Caesium: add files or a folder (native picker or drag &amp; drop), set quality, max-width and format, hit Compress, and read the per-file savings table under a total-savings gauge. Originals are never overwritten.</p>
+<img src="assets/gui.svg" alt="pixsqueeze GUI screenshot mock">
+<h2>Usage</h2><pre><code>pixsqueeze --gui photos/        # desktop GUI
+pixsqueeze photos/ -r --format webp --skip-if-smaller
+pixsqueeze photos/ --max-width 1920 --quality 75
+pixsqueeze --tui photos/        # terminal UI</code></pre>
 <h2>About</h2><p class="mut">pixsqueeze is a free, open-source (MIT) Rust desktop application by <a href="https://aarush1137.github.io/portfolio/">Aarush Jain</a>. Source, issues and contributions: <a href="https://github.com/Aarush1137/pixsqueeze">github.com/Aarush1137/pixsqueeze</a>.</p>
 <footer class="mut">© Aarush Jain · MIT Licence · Built with Rust</footer></div></body></html>
